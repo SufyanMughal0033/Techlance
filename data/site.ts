@@ -13,8 +13,8 @@ export const siteConfig = {
   whatsappDisplay: "+92 328 7060442",
 
   social: {
-    facebook: "https://www.facebook.com/profile.php?id=61593665375444",
-    instagram: "https://www.instagram.com/techlance_official_?igsi=MTRlamllNjJkbG0wOQ==",
+   facebook: "#",
+instagram: "#",
     linkedin: "https://www.linkedin.com/in/sufyan-asghar-sm?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   },
 
