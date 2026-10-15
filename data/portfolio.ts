@@ -20,7 +20,7 @@ export const portfolioItems: PortfolioItem[] = [
   title: "RealEstate",
   description: "A modern and responsive real estate website designed with a clean interface and smooth user experience.",
   technologies: ["React", "Next.js"],
-  url: "https://steady-sorbet-ef1829.netlify.app/",
+  url: "https://6ad09c6fce31b417b4fa8ee6--sufyanrealestate.netlify.app/",
   image: "/projects/project-01.png",
 },
  {
@@ -30,7 +30,7 @@ export const portfolioItems: PortfolioItem[] = [
   description:
     "A premium tyre and automotive website designed to showcase tyre products, automotive services, trusted brands, and easy quote requests through a bold black and red interface.",
   technologies: ["React", "Tailwind CSS"],
-  url: "https://moonlit-cucurucho-03d49a.netlify.app/",
+  url: "https://6ad097619cde4a86f3568dc3--tyrewebsite.netlify.app/",
   image: "/projects/project-02.png",
 },
 {
@@ -40,7 +40,7 @@ export const portfolioItems: PortfolioItem[] = [
   description:
     "A modern fashion e-commerce website featuring men's and women's collections, ladies bags, product browsing, shopping experience, and a premium dark-themed interface.",
   technologies: ["React", "Bootstrap"],
-  url: "https://chimerical-douhua-9b6dbe.netlify.app/",
+  url: "https://emartbysufyan.netlify.app/",
   image: "/projects/project-03.png",
 },
 {
@@ -50,7 +50,7 @@ export const portfolioItems: PortfolioItem[] = [
   description:
     "A premium coffee shop website focused on elegant presentation, menu discovery, table reservations, services, reviews, and a warm luxury-inspired visual experience.",
   technologies: ["React", "Framer Motion"],
-  url: "https://superlative-bienenstitch-f4b316.netlify.app/",
+  url: "https://6ad09e88b20008ac6e2277d7--coffeewebpro.netlify.app/",
   image: "/projects/project-04.png",
 },
 {
@@ -60,7 +60,7 @@ export const portfolioItems: PortfolioItem[] = [
   description:
     "A professional B2B textile export and import website built to present products, manufacturing capabilities, global market expertise, and quote inquiries to international buyers.",
   technologies: ["React",],
-  url: "https://creative-paletas-d1ecbc.netlify.app/",
+  url: "https://importexportweb.netlify.app/",
   image: "/projects/project-05.png",
 },
 ];
