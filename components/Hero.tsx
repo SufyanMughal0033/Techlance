@@ -2,74 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/Button";
-
-const tiles = [
-  { delay: 0, filled: false },
-  { delay: 0.05, filled: false },
-  { delay: 0.1, filled: true },
-  { delay: 0.15, filled: false },
-  { delay: 0.2, filled: false },
-  { delay: 0.25, filled: false },
-  { delay: 0.3, filled: false },
-  { delay: 0.35, filled: false },
-  { delay: 0.4, filled: false },
-];
-
-function HeroMark() {
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[420px]">
-      <svg
-        viewBox="0 0 100 100"
-        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-        aria-hidden="true"
-      >
-        <motion.line
-          x1="4"
-          y1="96"
-          x2="96"
-          y2="4"
-          stroke="rgb(var(--accent))"
-          strokeWidth="0.6"
-          strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        />
-        <motion.circle
-          cx="96"
-          cy="4"
-          r="2.4"
-          fill="rgb(var(--accent))"
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : 1.5 }}
-        />
-      </svg>
-
-      <div className="grid h-full grid-cols-3 grid-rows-3 gap-3 sm:gap-4">
-        {tiles.map((tile, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.6,
-              delay: shouldReduceMotion ? 0 : 0.3 + tile.delay,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className={`rounded-xl border transition-colors duration-500 ${
-              tile.filled
-                ? "border-accent/40 bg-accent/10"
-                : "border-border bg-surface"
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
+import TechGlobe from "./TechGlobe";
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
@@ -80,12 +13,17 @@ export function Hero() {
       className="relative overflow-hidden pb-20 pt-36 sm:pb-28 sm:pt-44"
     >
       <div className="container-edge">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-4">
+
+          {/* Left: Existing hero content */}
           <div>
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.05 }}
+              transition={{
+                duration: 0.6,
+                delay: shouldReduceMotion ? 0 : 0.05,
+              }}
               className="eyebrow mb-7"
             >
               Digital Agency — Pakistan &amp; International
@@ -102,7 +40,9 @@ export function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
                       duration: 0.7,
-                      delay: shouldReduceMotion ? 0 : 0.12 + index * 0.045,
+                      delay: shouldReduceMotion
+                        ? 0
+                        : 0.12 + index * 0.045,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
@@ -114,7 +54,10 @@ export function Hero() {
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.55 }}
+              transition={{
+                duration: 0.6,
+                delay: shouldReduceMotion ? 0 : 0.55,
+              }}
               className="mt-8 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
             >
               Techlance designs and builds websites, digital products and
@@ -126,25 +69,43 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.68 }}
+              transition={{
+                duration: 0.6,
+                delay: shouldReduceMotion ? 0 : 0.68,
+              }}
               className="mt-11 flex flex-wrap items-center gap-4"
             >
               <Button href="#contact" variant="primary">
                 Get a Quote
               </Button>
+
               <Button href="#work" variant="secondary">
                 Explore Our Work
               </Button>
             </motion.div>
           </div>
 
+          {/* Right: New rotating golden 3D globe */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: 0.8,
+              delay: shouldReduceMotion ? 0 : 0.3,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="relative mx-auto w-full min-w-0 max-w-[680px] lg:max-w-none"
           >
-            <HeroMark />
+            <div
+              className="pointer-events-none absolute inset-0 rounded-full bg-accent/10 blur-3xl"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10">
+              <TechGlobe />
+            </div>
           </motion.div>
+
         </div>
       </div>
     </section>
