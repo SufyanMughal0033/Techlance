@@ -1,32 +1,11 @@
 
 .tech-globe {
   position: relative;
-  isolation: isolate;
   width: 100%;
-  height: 620px;
+  height: clamp(320px, 42vw, 540px);
   min-width: 0;
   overflow: visible;
-  background: transparent;
-}
-
-.tech-globe::before {
-  content: "";
-  position: absolute;
-  width: 90%;
-  aspect-ratio: 1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(201, 157, 65, 0.16) 0%,
-    rgba(163, 112, 33, 0.07) 42%,
-    transparent 72%
-  );
-  filter: blur(35px);
-  pointer-events: none;
-  z-index: -1;
+  isolation: isolate;
 }
 
 .tech-globe canvas {
@@ -36,26 +15,20 @@
   outline: none;
 }
 
-@media (min-width: 1024px) {
-  .tech-globe {
-    height: 620px;
-  }
-}
-
 @media (max-width: 1023px) {
   .tech-globe {
-    height: 500px;
+    height: clamp(340px, 75vw, 480px);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tech-globe {
-    height: 380px;
+    height: 340px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tech-globe {
-    animation: none;
+    scroll-behavior: auto;
   }
 }

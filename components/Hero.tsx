@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
@@ -7,58 +8,50 @@ import TechGlobe from "./TechGlobe";
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
+  const enterTransition = {
+    duration: shouldReduceMotion ? 0 : 0.55,
+    ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+  };
+
   return (
     <section
       id="home"
-      className="relative overflow-hidden pb-20 pt-36 sm:pb-28 sm:pt-44"
+      className="relative isolate overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40 lg:pt-36"
     >
       <div className="container-edge">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-4">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-5 xl:gap-8">
 
-          {/* Left: Existing hero content */}
-          <div>
+          {/* Left: Hero content */}
+          <div className="relative z-10 min-w-0">
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: shouldReduceMotion ? 0 : 0.05,
-              }}
-              className="eyebrow mb-7"
+              transition={enterTransition}
+              className="eyebrow mb-6 sm:mb-7"
             >
               Digital Agency — Pakistan &amp; International
             </motion.p>
 
-            <h1 className="font-display text-[clamp(2.5rem,6.2vw,4.75rem)] font-semibold leading-[1.02] tracking-tightest text-balance">
-              {"We build digital experiences that move businesses forward."
-                .split(" ")
-                .map((word, index) => (
-                  <motion.span
-                    key={index}
-                    className="mr-[0.28em] inline-block"
-                    initial={{ opacity: 0, y: 26 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.7,
-                      delay: shouldReduceMotion
-                        ? 0
-                        : 0.12 + index * 0.045,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
+            <motion.h1
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.6,
-                delay: shouldReduceMotion ? 0 : 0.55,
+                ...enterTransition,
+                delay: shouldReduceMotion ? 0 : 0.08,
               }}
-              className="mt-8 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+              className="font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold leading-[1.02] tracking-tightest text-balance"
+            >
+              We build digital experiences that move businesses forward.
+            </motion.h1>
+
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                ...enterTransition,
+                delay: shouldReduceMotion ? 0 : 0.18,
+              }}
+              className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:mt-8 sm:text-lg"
             >
               Techlance designs and builds websites, digital products and
               performance marketing for businesses in Pakistan and
@@ -67,13 +60,13 @@ export function Hero() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.6,
-                delay: shouldReduceMotion ? 0 : 0.68,
+                ...enterTransition,
+                delay: shouldReduceMotion ? 0 : 0.26,
               }}
-              className="mt-11 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4"
             >
               <Button href="#contact" variant="primary">
                 Get a Quote
@@ -85,26 +78,25 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right: New rotating golden 3D globe */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.8,
-              delay: shouldReduceMotion ? 0 : 0.3,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="relative mx-auto w-full min-w-0 max-w-[680px] lg:max-w-none"
-          >
+          {/* Right: Lightweight 3D globe */}
+          <div className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none">
             <div
-              className="pointer-events-none absolute inset-0 rounded-full bg-accent/10 blur-3xl"
+              className="pointer-events-none absolute inset-[12%] rounded-full bg-accent/[0.07] blur-2xl"
               aria-hidden="true"
             />
 
-            <div className="relative z-10">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.65,
+                delay: shouldReduceMotion ? 0 : 0.12,
+              }}
+              className="relative z-10"
+            >
               <TechGlobe />
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
         </div>
       </div>
