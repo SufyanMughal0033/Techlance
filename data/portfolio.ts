@@ -33,6 +33,7 @@ export const portfolioItems: PortfolioItem[] = [
   url: "https://6ad097619cde4a86f3568dc3--tyrewebsite.netlify.app/",
   image: "/projects/project-02.png",
 },
+
 {
   id: "project-03",
   category: "E-Commerce",
@@ -62,5 +63,15 @@ export const portfolioItems: PortfolioItem[] = [
   technologies: ["React",],
   url: "https://importexportweb.netlify.app/",
   image: "/projects/project-05.png",
+},
+{
+  id: "project-06",
+  category: "Marque Demo",
+  title: "Marque Web",
+  description:
+    "Marque Web is a modern digital solutions company providing professional web development, creative designs, and innovative IT services to help businesses grow online.",
+  technologies: ["React", "Tailwind CSS"],
+  url: "https://marqueweb.netlify.app/",
+  image: "/projects/project-06.png",
 },
 ];
