@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -15,6 +16,13 @@ export const metadata: Metadata = {
   description:
     "Techlance is a web development and digital marketing agency helping businesses grow with high-performance websites, e-commerce solutions, SEO, Shopify development, and digital marketing.",
 
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
+  },
+
   keywords: [
     "Techlance",
     "web development agency Pakistan",
@@ -29,13 +37,7 @@ export const metadata: Metadata = {
     "Facebook Ads agency",
   ],
 
-  authors: [
-    {
-      name: "Techlance",
-      url: siteConfig.url,
-    },
-  ],
-
+  authors: [{ name: "Techlance", url: siteConfig.url }],
   creator: "Techlance",
   publisher: "Techlance",
 
@@ -96,21 +98,15 @@ const themeInitScript = `
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-
       <body className="font-sans antialiased bg-bg text-ink transition-colors duration-300">
         <SmoothScroll />
-
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
